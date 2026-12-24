@@ -1,0 +1,165 @@
+# data file for the Fltk User Interface Designer (fluid)
+# CapSim two-page UI. Edit in FLUID, then regenerate with:  fluid -c capsim_ui.fl
+version 1.0311
+header_name {.h}
+code_name {.cxx}
+decl {\#include "canvas.h"} {public global
+}
+Function {make_window()} {open
+} {
+  Fl_Window {} {
+    label {CapSim}
+    xywh {100 100 350 560} type Double visible color 7
+  } {
+    Fl_Group grp_input {
+      xywh {0 0 350 560}
+    } {
+      Fl_Box box_title {
+        label {CapSim - overvoltage}
+        xywh {0 12 350 30} labelsize 20
+      }
+      Fl_Check_Button ck_beginner {
+        label {Beginner mode (advanced values pre-filled)}
+        xywh {10 52 330 24} labelsize 13 value 1
+      }
+      Fl_Box lbl_cap {
+        label {Capacitance (uF)}
+        xywh {10 91 150 20} align 20 labelsize 13
+      }
+      Fl_Input in_cap {
+        xywh {166 88 154 26} textsize 14
+      }
+      Fl_Box lbl_vr {
+        label {Rated voltage (V)}
+        xywh {10 127 150 20} align 20 labelsize 13
+      }
+      Fl_Input in_vr {
+        xywh {166 124 154 26} textsize 14
+      }
+      Fl_Box lbl_va {
+        label {Applied voltage (V)}
+        xywh {10 163 150 20} align 20 labelsize 13
+      }
+      Fl_Input in_va {
+        xywh {166 160 154 26} textsize 14
+      }
+      Fl_Box box_adv {
+        label {Advanced}
+        xywh {10 198 330 20} align 20 labelsize 13 labelcolor 49
+      }
+      Fl_Group grp_advanced {
+        xywh {0 220 350 250} hide
+      } {
+        Fl_Box lbl_type {
+          label {Type}
+          xywh {10 7 150 20} align 20 labelsize 13
+        }
+        Fl_Choice cbo_type {
+          xywh {166 2 164 26} textsize 13
+        } {
+          MenuItem mnu_type_electrolytic {
+            label Electrolytic
+          }
+          MenuItem mnu_type_tantalum {
+            label Tantalum
+          }
+          MenuItem mnu_type_ceramic {
+            label Ceramic
+          }
+          MenuItem mnu_type_film {
+            label Film
+          }
+        }
+        Fl_Box lbl_esr {
+          label {ESR (mOhm)}
+          xywh {10 41 150 20} align 20 labelsize 13
+        }
+        Fl_Input in_esr {
+          xywh {166 38 154 26} textsize 14
+        }
+        Fl_Box lbl_amb {
+          label {Ambient (C)}
+          xywh {10 77 150 20} align 20 labelsize 13
+        }
+        Fl_Input in_amb {
+          xywh {166 74 154 26} textsize 14
+        }
+        Fl_Box lbl_cool {
+          label {Cooling (x)}
+          xywh {10 113 150 20} align 20 labelsize 13
+        }
+        Fl_Input in_cool {
+          xywh {166 110 154 26} textsize 14
+        }
+        Fl_Box box_hint {
+          label {Stored energy E = C*U^2/2.\nAbove the rated voltage the dielectric\nconducts, heats up, vents and bursts.}
+          xywh {10 152 330 80} align 148 labelsize 12 labelcolor 49
+        }
+      }
+      Fl_Button btn_simulate {
+        label {Simulate}
+        xywh {60 490 230 44} labelsize 17
+      }
+    }
+    Fl_Group grp_anim {
+      xywh {0 0 350 560} hide
+    } {
+      Fl_Box my_canvas {
+        xywh {10 10 330 250} class CapCanvas
+      }
+      Fl_Box lbl_texture {
+        label {Texture}
+        xywh {10 268 70 22} align 20 labelsize 13
+      }
+      Fl_Choice cbo_texture {
+        xywh {84 264 256 26} textsize 13
+      } {
+        MenuItem mnu_tex_alu_blue {
+          label {Aluminium (blue)}
+        }
+        MenuItem mnu_tex_alu_black {
+          label {Aluminium (black)}
+        }
+        MenuItem mnu_tex_tantalum {
+          label Tantalum
+        }
+        MenuItem mnu_tex_film_red {
+          label {Film (red)}
+        }
+        MenuItem mnu_tex_ceramic {
+          label Ceramic
+        }
+      }
+      Fl_Slider sld_time {
+        xywh {10 298 330 24} type Horizontal
+      }
+      Fl_Button btn_back {
+        label {<<}
+        xywh {10 330 60 32} labelsize 14 tooltip {Previous event}
+      }
+      Fl_Button btn_restart {
+        label {|<}
+        xywh {76 330 60 32} labelsize 14 tooltip {Restart}
+      }
+      Fl_Button btn_play {
+        label {Play}
+        xywh {142 330 66 32} labelsize 14
+      }
+      Fl_Button btn_fwd {
+        label {>>}
+        xywh {214 330 60 32} labelsize 14 tooltip {Next event}
+      }
+      Fl_Button btn_edit {
+        label {Edit}
+        xywh {280 330 60 32} labelsize 14 tooltip {Back to values}
+      }
+      Fl_Box box_log_title {
+        label {Event log}
+        xywh {10 370 330 20} align 20 labelsize 13
+      }
+      Fl_Text_Display log_display {
+        xywh {10 392 330 158} textsize 13 textfont 4
+      }
+    }
+  }
+}
