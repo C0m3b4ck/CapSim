@@ -1,76 +1,107 @@
+[🇵🇱 Polska wersja dokumentu](README_PL.md)
+
+[![Total downloads](https://img.shields.io/github/downloads/C0m3b4ck/CapSim/total?style=flat-square)](https://github.com/C0m3b4ck/CapSim/releases)
+[![Latest release](https://img.shields.io/github/v/release/C0m3b4ck/CapSim?style=flat-square)](https://github.com/C0m3b4ck/CapSim/releases/latest)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
+
+**🇪🇺 Made in Europe 🇪🇺**
+
 # CapSim
 
-CapSim simulates how a capacitor dies from overvoltage. Enter a value (there is
-a beginner mode), then watch the breakdown play out on the animation page with
-an event log and back/forward scrubbing. The window resizes by scaling a
-snapshot of its design-time layout — the same policy used by
-[CarCalc](https://github.com/C0m3b4ck/CarCalc).
+A light program for simulating how a capacitor dies from overvoltage. Enter a value (there is a beginner mode), then watch the breakdown play out on the animation page with an event log and back/forward scrubbing.
 
-## Building
+# Supported OSes
 
-### Linux
+![Windows x64](https://img.shields.io/badge/Windows-x64-0078D6?style=flat-square)
+![Windows x86](https://img.shields.io/badge/Windows-x86-0078D6?style=flat-square)
+![Linux](https://img.shields.io/badge/Linux-x64-333333?style=flat-square)
 
-Builds against the system FLTK (1.3 or later) via `fltk-config`:
+<div align="center">
 
-```sh
-./build.sh
+<img src="https://raw.githubusercontent.com/C0m3b4ck/Bookworm-VisualBasic/main/badges/2000professional.svg" alt="Windows 2000 Professional" width="96" /><img src="https://raw.githubusercontent.com/C0m3b4ck/Bookworm-VisualBasic/main/badges/xp.svg" alt="Windows XP" width="96" /><img src="https://raw.githubusercontent.com/C0m3b4ck/Bookworm-VisualBasic/main/badges/vista.svg" alt="Windows Vista" width="96" /><img src="https://raw.githubusercontent.com/C0m3b4ck/Bookworm-VisualBasic/main/badges/7.svg" alt="Windows 7" width="96" /><img src="https://raw.githubusercontent.com/C0m3b4ck/Bookworm-VisualBasic/main/badges/8.svg" alt="Windows 8" width="96" /><img src="https://raw.githubusercontent.com/C0m3b4ck/Bookworm-VisualBasic/main/badges/10.svg" alt="Windows 10" width="96" /><img src="https://raw.githubusercontent.com/C0m3b4ck/Bookworm-VisualBasic/main/badges/11.svg" alt="Windows 11" width="96" /><img src="badges/tux.png" alt="Linux" width="96" />
+
+</div>
+
+<sub>Compatibility badges from <a href="https://github.com/C0m3b4ck/Bookworm-VisualBasic">Bookworm-VisualBasic</a>; visual indicator only. CapSim is not endorsed or certified by Microsoft.</sub>
+
+Windows packages are self-contained: FLTK is statically linked, so no DLLs or
+runtime install are needed.
+
+| OS | Package |
+|---|---|
+| Windows 2000 – 11 (32-bit x86) | `CapSim-x86.exe` |
+| Windows XP – 11 (x64 legacy) | `CapSim-x64-legacy.exe` |
+| Windows Vista – 11 (x64) | `CapSim-x64.exe` |
+| Linux x64 | `capsim` |
+
+# Principles
+
+- Fast, native and offline. FLTK used for minimal resource usage. No external server, API or website needed for program functionality.
+- Portable. Does not require an installer or the user to manage any dependencies; the Windows builds are fully static.
+- Privacy-conscious. No tracking, no telemetry, no external lookups.
+- Resize-aware UI that scales from small windows up to large displays
+
+# Features
+
+- Two pages: enter the capacitor's values, then watch the overvoltage breakdown animate
+- Beginner mode with the advanced values pre-filled; advanced inputs for type (electrolytic, tantalum, ceramic, film), ESR, ambient temperature and cooling
+- Timeline computed up front and deterministic, so the animation scrubs backwards and forwards
+- Event log covering the whole run — venting, arcing, explosion, or survival
+- Capacitor look to choose from: aluminium (blue or black), tantalum, film (red) or ceramic
+- Stored energy (E = C·U²/2) and the applied-to-rated voltage ratio
+- Resize-aware UI that scales the whole layout; set `CAPSIM_UI_SCALE` to force a specific scale factor
+
+# Download
+
+**[Download the latest release →](https://github.com/C0m3b4ck/CapSim/releases/latest)**
+
+Windows: run the `.exe` — nothing to install. Linux: `chmod +x capsim && ./capsim`.
+
+# Building
+
+FLTK 1.3.11 source is vendored in
+[`external_libraries/fltk-1.3.11/`](external_libraries/fltk-1.3.11/) so the
+Windows cross-builds are self-contained; Linux builds use the system FLTK
+(1.3 or later) via `fltk-config`. Windows cross-builds need the
+`x86_64-w64-mingw32-` and `i686-w64-mingw32-` gcc/g++ toolchains and `cmake`.
+
+```bash
+./build.sh                      # Linux -> build/capsim
+./compile_windows.sh x64        # Windows Vista+ x64 -> build/CapSim-x64.exe
+./compile_windows.sh x64-legacy # Windows XP+ x64 -> build/CapSim-x64-legacy.exe
+./compile_windows.sh x86-legacy # Windows 2000+ x86 -> build/CapSim-x86.exe
 ```
 
-Output: `build/capsim`.
+One-shot wrappers are provided for each Windows target:
+`build_windows_x64.sh`, `build_windows_x64_legacy.sh`,
+`build_windows_x86_legacy.sh`.
 
-### Windows
+The legacy targets are built to genuinely *load* on their target OSes: a shim
+keeps APIs that are too new or absent there — `GetThreadId`, the Vista
+condition-variable / SRWlock family and the wide-char CRT entry points — out of
+the import table. Compatibility is established by auditing the PE import table,
+not by running the binary.
 
-`compile_windows.sh` cross-compiles from Linux with mingw-w64 against the
-vendored FLTK (below) and emits a fully static `.exe` — no DLL dependencies
-beyond the OS:
+| Dependency | Version | Bundled source | License |
+|---|---|---|---|
+| FLTK | 1.3.11 | [`external_libraries/fltk-1.3.11/`](external_libraries/fltk-1.3.11/) | LGPL v2 + FLTK exceptions |
 
-```sh
-./compile_windows.sh [target]
-```
+# Author
 
-| Target | Output | Runs on |
-|---|---|---|
-| `x64` (default) | `build/CapSim-x64.exe` | Windows Vista and later, 64-bit |
-| `x64-legacy` | `build/CapSim-x64-legacy.exe` | Windows XP / Server 2003 era, 64-bit |
-| `x86-legacy` | `build/CapSim-x86.exe` | Windows 2000 and later, 32-bit |
+Started on December 24th 2026 by C0m3b4ck.
 
-One-shot wrappers are provided for each target: `build_windows_x64.sh`,
-`build_windows_x64_legacy.sh`, `build_windows_x86_legacy.sh`.
+# Bugs
 
-Cross-build requirements: the `x86_64-w64-mingw32-` and `i686-w64-mingw32-`
-gcc/g++ toolchains, and `cmake`.
+This is a beta release (`v0.1.0-beta`). Please report issues on GitHub.
 
-The legacy targets are built to genuinely *load* on their target OSes. A shim
-generated inside `compile_windows.sh` supplies Win2000/XP-safe behavior and
-overrides the import-table slots for APIs that are too new or absent there —
-`GetThreadId`, the Vista condition-variable / SRWlock family, and the wide-char
-CRT file/environment entry points — so none of them end up in the final import
-table. Compatibility is established by auditing the PE import table, not by
-running the binary.
+# Licenses
 
-## Vendored FLTK
+- CapSim: [Apache License 2.0](LICENSE)
+- Bundled FLTK 1.3.11: LGPL v2 + FLTK exceptions — see [`external_libraries/fltk-1.3.11/COPYING`](external_libraries/fltk-1.3.11/COPYING)
 
-FLTK 1.3.11 source is vendored at `external_libraries/fltk-1.3.11/` so the
-Windows builds are self-contained and reproducible (the vendoring convention
-CarCalc uses). Each `(triple, winnt)` pair is cross-compiled once into
-`.win-deps/` and reused on later runs. Linux builds use the system FLTK
-instead.
+# Credits
 
-## UI scaling
-
-On resize, CapSim multiplies every position, size, and font by one shared
-factor derived from the window size, so nothing outgrows anything else. Set
-`CAPSIM_UI_SCALE` to force a specific factor instead:
-
-```sh
-CAPSIM_UI_SCALE=1.5 ./build/capsim
-```
-
-## Credit
-
-The UI scaling policy and the legacy-Windows build layout are ported from
-[CarCalc](https://github.com/C0m3b4ck/CarCalc).
-
-## License
-
-Apache License 2.0 — see [LICENSE](LICENSE).
+CapSim is based in part on the work of the FLTK project (https://www.fltk.org).
+The UI-scaling policy and the legacy-Windows build layout are ported from
+[CarCalc](https://github.com/C0m3b4ck/CarCalc). Thanks to the FLTK and MinGW-w64
+teams.
